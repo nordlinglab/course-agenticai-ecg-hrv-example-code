@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: Apache-2.0
+# HRV Analysis Agent Configuration (WESAD Dataset)
+
+# WESAD dataset settings
+wesad:
+  data_dir: ../data-group/WESAD    # Path to WESAD data directory
+  subjects: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10',
+             'S11', 'S13', 'S14', 'S15', 'S16', 'S17']  # S12 excluded
+  # Train/test split (subject-wise)
+  train_subjects: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10']  # 9 subjects
+  test_subjects: ['S11', 'S13', 'S14', 'S15', 'S16', 'S17']                # 6 subjects
+  # Condition labels: 0=undefined, 1=baseline, 2=stress, 3=amusement, 4=meditation
+  stress_conditions: [2]      # Labels to treat as "stressed"
+  baseline_conditions: [1]    # Labels to treat as "baseline/neutral"
+
+# Signal processing parameters
+signal:
+  sampling_rate: 700    # Hz (WESAD chest ECG sampling rate)
+  bandpass_low: 0.5     # Hz (removes baseline wander)
+  bandpass_high: 40.0   # Hz (removes high-frequency noise)
+  filter_order: 4       # Butterworth filter order
+
+# R-peak detection
+r_peak:
+  min_rr_sec: 0.3     # Minimum RR interval (300ms = 200 bpm max)
+  max_rr_sec: 2.0     # Maximum RR interval (2000ms = 30 bpm min)
+  remove_ectopic: true # Remove ectopic beats
+
+# Feature extraction
+features:
+  window_size_sec: 180    # Analysis window (3 minutes recommended)
+  overlap: 0.5            # 50% overlap between windows
+  resample_rate: 4.0      # Hz for frequency analysis
+  include_nonlinear: true # Include Poincare features (SD1, SD2)
+
+# Frequency bands (Hz)
+frequency_bands:
+  vlf: [0.003, 0.04]
+  lf: [0.04, 0.15]
+  hf: [0.15, 0.4]
+
+# Classification
+classifier:
+  model_path: models/classifier.joblib
+  threshold: 0.5          # Decision threshold
+  n_estimators: 100       # Random Forest trees
+  max_depth: 10           # Maximum tree depth
+
+# Report generation
+report:
+  include_plots: true
+  include_ai_interpretation: true
+  output_format: pdf      # pdf or txt
+
+# Claude API settings
+claude:
+  model: claude-opus-4-5-20251101
+  max_tokens: 1024
+  temperature: 0.3        # Lower for more consistent interpretations
+
+# Logging
+logging:
+  level: INFO             # DEBUG, INFO, WARNING, ERROR
+  file: null              # Set to path for file logging
