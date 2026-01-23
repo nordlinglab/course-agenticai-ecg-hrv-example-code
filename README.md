@@ -3,7 +3,9 @@
 An **HRV-based stress classifier** that extracts Heart Rate Variability features from raw ECG signals and classifies stress vs baseline states.
 
 **Group:** 2026-Chen-Lin-Wang
+
 **Authors:** Chen Wei, Lin MeiLing, Wang XiaoMing
+
 **License:** Apache-2.0
 
 ---
@@ -220,7 +222,7 @@ For further details see `../../data-group/2026-Chen-Lin-Wang-data/README.md`
 
 ## Usage
 
-### Quick Reference: uv vs venv
+### Quick Reference: uv vs. venv
 
 | Scenario | Recommendation |
 |----------|----------------|
@@ -593,19 +595,21 @@ python scripts/run_analysis.py -i data/ecg_sample.txt -o reports/report.pdf --sa
 Instead of running the script, you can use Claude Code directly with this prompt:
 
 ```
-Analyze the ECG file at ../../data-group/2026-Chen-Lin-Wang-data/WESAD/S11/S11.pkl for stress detection.
+Analyze the ECG file at ../../data-group/2026-Chen-Lin-Wang-data/WESAD/S11/S11.pkl for stress.
 
 Follow these steps:
 1. Load the ECG data using src/tools/ecg_loader.py (load_wesad_subject or load_ecg)
 2. Process the signal using src/tools/signal_processor.py (process_signal)
 3. Extract HRV features using src/tools/feature_extractor.py (extract_hrv_features)
-4. Load the classifier from models/classifier.joblib using src/tools/classifier.py
-5. Make predictions using predict_stress()
-6. Generate a PDF report to reports/S11_analysis.pdf using src/tools/report_generator.py
+4. Select suitable classifier for the case using src/tools/classifier.py (recommend_classifier)
+5. Load the classifier from models/classifier.joblib using src/tools/classifier.py
+6. Make predictions using predict_stress()
+7. Generate a PDF report to reports/S11_analysis.pdf using src/tools/report_generator.py
+8. Add interpretation and discussion of the results to the report
 
 For signals > 180 seconds, use sliding windows (180s window, 90s stride) and aggregate predictions.
 
-Report the key findings: SDNN, RMSSD, LF/HF ratio, and stress classification with confidence.
+Report the key findings: SDNN, RMSSD, LF/HF ratio, and stress classification with confidence and interpretation.
 ```
 
 This approach lets Claude Code:
@@ -613,20 +617,6 @@ This approach lets Claude Code:
 - Provide interactive explanations
 - Handle errors with more context
 - Skip PDF generation if only numerical results are needed
-
-#### Examples
-```bash
-# Analyze WESAD pickle file
-python scripts/run_analysis.py -i ../../data-group/2026-Chen-Lin-Wang-data/WESAD/S2/S2.pkl -o reports/S2_analysis.pdf --no-ai
-
-# Analyze with custom model
-python scripts/run_analysis.py -i ../../data-group/2026-Chen-Lin-Wang-data/WESAD/S11/S11.pkl \
-    -o reports/S11_analysis.pdf -m models/classifier.joblib --no-ai -v
-
-# With AI interpretation (needs ANTHROPIC_API_KEY)
-export ANTHROPIC_API_KEY=sk-ant-...
-python scripts/run_analysis.py -i ../../data-group/2026-Chen-Lin-Wang-data/WESAD/S2/S2.pkl -o reports/S2_ai_analysis.pdf
-```
 
 ---
 
@@ -899,6 +889,8 @@ The original paper used ECG-only binary classification (stress vs non-stress) wi
 
 ## References
 
-1. Schmidt, P., et al. (2018). Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection. *ICMI '18: Proceedings of the 20th ACM International Conference on Multimodal interaction*. DOI: 10.1145/3242969.3242985
+1. Schmidt P, Reiss A, Duerichen R, Marberger C, Van Laerhoven K (2018). Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection. *ICMI '18: Proceedings of the 20th ACM International Conference on Multimodal interaction*. DOI: 10.1145/3242969.3242985
 
-2. Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology (1996). Heart rate variability: Standards of measurement, physiological interpretation and clinical use. *Circulation*, 93(5), 1043-1065.
+2. Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology (1996). Heart rate variability: Standards of measurement, physiological interpretation and clinical use. *Circulation*, 93(5), 1043-1065. PMID: 8598068
+
+3. Shaffer F, Ginsberg JP (2017). An Overview of Heart Rate Variability Metrics and Norms. *Frontiers in Public Health*. 5:258. DOI: 10.3389/fpubh.2017.00258
