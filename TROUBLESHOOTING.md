@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-Common issues and solutions for the HRV Stress Classifier.
+Common issues and solutions for the HRV-based Stress Classifier using ECG Input Data.
 
 ---
 
